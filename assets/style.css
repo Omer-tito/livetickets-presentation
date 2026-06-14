@@ -746,6 +746,21 @@ body::before {
   z-index: 5;
 }
 
+/* ===== Slide 12: SEO corner image ===== */
+.seo-corner-frame {
+  float: left;
+  margin: 0 24px 16px 0;
+  padding: 8px;
+}
+
+.seo-corner-img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 /* ===== Navigation ===== */
 .nav-arrow {
   position: fixed;
