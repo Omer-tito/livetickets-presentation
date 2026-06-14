@@ -561,6 +561,62 @@ body {
   width: auto;
 }
 
+/* ===== Conference row ===== */
+.conference-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 24px;
+  align-items: center;
+}
+
+.conference-row .conference-frame {
+  margin-top: 0;
+  padding: 10px;
+}
+
+.conference-img {
+  max-height: 460px;
+  width: auto;
+}
+
+.conference-row .conference-video {
+  max-height: 460px;
+  width: auto;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 100;
+  cursor: zoom-out;
+  padding: 40px;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.slide-content img {
+  cursor: zoom-in;
+}
+
 /* ===== Media frame ===== */
 .media-frame {
   margin-top: 24px;
@@ -610,6 +666,16 @@ body {
   gap: 12px;
   color: var(--gray);
   font-size: 16px;
+}
+
+.media-caption a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.media-caption a:hover {
+  text-decoration: underline;
 }
 
 .ph-icon {
@@ -722,4 +788,7 @@ body {
   .nav-arrow { width: 42px; height: 42px; font-size: 20px; }
   .split-layout { flex-direction: column; }
   .split-media .media-image { max-height: 300px; }
+  .conference-row { flex-direction: column; }
+  .conference-img { max-height: 240px; }
+  .conference-row .conference-video { max-height: 240px; }
 }

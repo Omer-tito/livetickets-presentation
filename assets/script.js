@@ -50,7 +50,27 @@
   nextBtn.addEventListener('click', goNext);
   prevBtn.addEventListener('click', goPrev);
 
+  // Lightbox for images
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+
+  document.querySelectorAll('.slide-content img').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('active');
+    });
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
   document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('active')) {
+      if (e.key === 'Escape') lightbox.classList.remove('active');
+      return;
+    }
     switch (e.key) {
       case 'ArrowLeft':
       case 'PageDown':
