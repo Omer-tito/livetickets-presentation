@@ -486,14 +486,14 @@ body {
 
 /* ===== Reviews showcase ===== */
 .reviews-showcase {
-  margin-top: 22px;
+  margin-top: 14px;
 }
 
 .reviews-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--dark);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .reviews-row {
@@ -510,12 +510,12 @@ body {
 }
 
 .review-img.rating {
-  height: 130px;
+  height: 100px;
   flex-shrink: 0;
 }
 
 .review-img.review {
-  height: 220px;
+  height: 160px;
 }
 
 /* ===== Split layout (text + media side by side) ===== */
@@ -577,6 +577,12 @@ body {
 .media-frame.video-frame {
   gap: 20px;
   justify-content: flex-start;
+  margin-top: 14px;
+  padding: 12px;
+}
+
+.video-frame .media-video {
+  max-height: 130px;
 }
 
 .media-image {
