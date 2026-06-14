@@ -7,6 +7,9 @@
   --light-bg: #F7F7FB;
   --border: #E5E7EB;
   --white: #FFFFFF;
+  --confetti-yellow: #FFC93C;
+  --confetti-teal: #2EC4B6;
+  --confetti-purple: #B185DB;
 }
 
 * {
@@ -22,13 +25,63 @@ html, body {
 
 body {
   font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
-  background: var(--light-bg);
+  background: linear-gradient(135deg, #FFF9F2 0%, #FDEFF4 50%, #F1F8FB 100%);
   color: var(--dark);
   direction: rtl;
+  position: relative;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    radial-gradient(circle, var(--primary) 5px, transparent 6px),
+    radial-gradient(circle, var(--confetti-yellow) 7px, transparent 8px),
+    radial-gradient(circle, var(--confetti-teal) 4px, transparent 5px),
+    radial-gradient(circle, var(--confetti-purple) 6px, transparent 7px),
+    radial-gradient(circle, var(--primary-dark) 3px, transparent 4px),
+    radial-gradient(circle, var(--confetti-teal) 5px, transparent 6px);
+  background-size: 280px 280px, 360px 360px, 220px 220px, 400px 400px, 180px 180px, 320px 320px;
+  background-position: 40px 60px, 200px 140px, 100px 240px, 300px 40px, 250px 200px, 60px 300px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at center, transparent 0%, transparent 60%, #000 100%);
+  mask-image: radial-gradient(ellipse 60% 55% at center, transparent 0%, transparent 60%, #000 100%);
+}
+
+/* ===== Decorative background icons ===== */
+.deco-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.deco-scene.active {
+  opacity: 1;
+}
+
+.deco-icon {
+  position: absolute;
+}
+
+.deco-pos-1 { top: 6%;  left: 4%;   font-size: 64px; color: var(--confetti-yellow); opacity: 0.18; transform: rotate(-18deg); }
+.deco-pos-2 { top: 12%; right: 5%;  font-size: 42px; color: var(--confetti-teal);   opacity: 0.18; transform: rotate(15deg); }
+.deco-pos-3 { bottom: 10%; left: 6%; font-size: 58px; color: var(--confetti-purple); opacity: 0.16; transform: rotate(12deg); }
+.deco-pos-4 { top: 58%; right: 4%;  font-size: 72px; color: var(--primary);        opacity: 0.14; transform: rotate(-12deg); }
+.deco-pos-5 { bottom: 16%; right: 9%; font-size: 36px; color: var(--primary-dark); opacity: 0.18; transform: rotate(-25deg); }
+.deco-pos-6 { top: 42%; left: 2%;   font-size: 48px; color: var(--confetti-teal);  opacity: 0.16; transform: rotate(20deg); }
+.deco-pos-7 { bottom: 5%; left: 32%; font-size: 38px; color: var(--confetti-yellow); opacity: 0.16; transform: rotate(8deg); }
+.deco-pos-8 { top: 4%; right: 32%;  font-size: 32px; color: var(--confetti-purple); opacity: 0.16; transform: rotate(-10deg); }
 
 .deck {
   position: relative;
+  z-index: 1;
   width: 100vw;
   height: 100vh;
 }

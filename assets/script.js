@@ -1,5 +1,6 @@
 (function () {
   const slides = Array.from(document.querySelectorAll('.slide'));
+  const decoScenes = Array.from(document.querySelectorAll('.deco-scene'));
   const total = slides.length;
   let current = 0;
 
@@ -20,6 +21,12 @@
         slide.classList.add('prev-slide');
       }
     });
+    if (decoScenes.length) {
+      const sceneIndex = current % decoScenes.length;
+      decoScenes.forEach((scene, i) => {
+        scene.classList.toggle('active', i === sceneIndex);
+      });
+    }
     currentLabel.textContent = current + 1;
     progressFill.style.width = ((current + 1) / total) * 100 + '%';
     prevBtn.disabled = current === 0;
