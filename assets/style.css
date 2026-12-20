@@ -647,6 +647,279 @@ a.agenda-item:hover {
   color: var(--primary-dark);
 }
 
+/* ===== Company logos inside a timeline item ===== */
+.tl-logos {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.tl-logos img {
+  height: 30px;
+  width: auto;
+  padding: 0 22px;
+}
+
+.tl-logos img:first-child {
+  padding-right: 0;
+}
+
+.tl-logos img + img {
+  border-right: 1.5px solid #D9DCE3;
+}
+
+/* ===== Business flow (technology slide) ===== */
+.biz-flow {
+  position: relative;
+  flex-shrink: 0;
+  width: 1520px;
+  height: 370px;
+  border-radius: 24px;
+  overflow: hidden;
+  direction: ltr;
+  background: radial-gradient(60% 85% at 50% 50%, #2B1F42 0%, #171827 58%, #0F1019 100%);
+  box-shadow: 0 24px 60px rgba(27, 30, 43, 0.28);
+}
+
+.biz-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(70% 95% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(70% 95% at 50% 50%, #000 35%, transparent 100%);
+  animation: bfGrid 14s linear infinite;
+}
+
+.biz-flow::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  left: -300px;
+  width: 260px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+}
+
+.slide.active .biz-flow::after {
+  animation: bfSweep 1.5s ease-out 0.2s both;
+}
+
+.bf-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: visible;
+}
+
+.bf-track use {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.bf-lines path {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.bf-stream path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1.2 6.3;
+  animation: bfFlow 0.9s linear infinite;
+}
+
+.bf-label {
+  position: absolute;
+  top: 16px;
+  width: 330px;
+  z-index: 2;
+  text-align: center;
+  direction: rtl;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.bf-node {
+  position: absolute;
+  z-index: 2;
+  width: 330px;
+  height: 80px;
+  box-sizing: border-box;
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+}
+
+.bf-ic {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #D8C8FF;
+  background: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+}
+
+.bf-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bf-tx b {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bf-tx span {
+  font-size: 15px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.bf-tag {
+  flex-shrink: 0;
+  min-width: 78px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--c);
+  border: 1.5px solid var(--c);
+  background: rgba(255, 255, 255, 0.04);
+  text-shadow: 0 0 12px var(--c);
+  box-shadow: 0 0 16px -4px var(--c), inset 0 0 12px -6px var(--c);
+}
+
+.bf-hub,
+.bf-pulse {
+  position: absolute;
+  left: 600px;
+  top: 85px;
+  width: 320px;
+  height: 210px;
+  border-radius: 24px;
+}
+
+.bf-hub {
+  z-index: 2;
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
+  box-shadow: 0 0 40px rgba(237, 14, 92, 0.45), 0 0 90px rgba(139, 92, 246, 0.25);
+}
+
+.bf-hub::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, #ED0E5C, #8B5CF6, #22D3EE, #F59E0B, #ED0E5C);
+  animation: bfSpin 4s linear infinite;
+}
+
+.bf-hub-inner {
+  position: relative;
+  height: 100%;
+  border-radius: 21px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  direction: rtl;
+}
+
+.bf-wts {
+  height: 72px;
+  width: auto;
+}
+
+.bf-brands {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.bf-brands img {
+  height: 24px;
+  width: auto;
+}
+
+.bf-core {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+}
+
+.bf-pulse {
+  z-index: 1;
+  border: 2px solid rgba(237, 14, 92, 0.7);
+  opacity: 0;
+}
+
+/* build-in, every time the slide is entered */
+.slide.active .bf-hub { animation: bfPop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.15s both; }
+.slide.active .bf-label { animation: bfFade 0.6s ease 0.2s both; }
+.slide.active .bf-src:nth-of-type(4) { animation: bfInR 0.6s ease-out 0.5s both; }
+.slide.active .bf-src:nth-of-type(5) { animation: bfInR 0.6s ease-out 0.62s both; }
+.slide.active .bf-src:nth-of-type(6) { animation: bfInR 0.6s ease-out 0.74s both; }
+.slide.active .bf-sup path { animation: bfDraw 0.7s ease-in-out 0.9s both; }
+.slide.active .bf-chn path { animation: bfDraw 0.7s ease-in-out 1.5s both; }
+.slide.active .bf-ch:nth-of-type(9) { animation: bfInL 0.6s ease-out 1.8s both; }
+.slide.active .bf-ch:nth-of-type(10) { animation: bfInL 0.6s ease-out 1.92s both; }
+.slide.active .bf-ch:nth-of-type(11) { animation: bfInL 0.6s ease-out 2.04s both; }
+.slide.active .bf-stream,
+.slide.active .bf-particles { animation: bfFade 0.6s ease 2.2s both; }
+.slide.active .bf-pulse { animation: bfPulse 2.4s ease-out 2.3s infinite; }
+
+@keyframes bfPop { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+@keyframes bfFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bfInR { from { opacity: 0; transform: translateX(46px); } to { opacity: 1; transform: none; } }
+@keyframes bfInL { from { opacity: 0; transform: translateX(-46px); } to { opacity: 1; transform: none; } }
+@keyframes bfDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes bfFlow { to { stroke-dashoffset: -7.5; } }
+@keyframes bfSpin { to { transform: rotate(360deg); } }
+@keyframes bfPulse { 0% { opacity: 0.75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.22); } }
+@keyframes bfGrid { to { background-position: -38px 0, -38px 0; } }
+@keyframes bfSweep { 0% { opacity: 1; transform: translateX(0) skewX(-18deg); } 100% { opacity: 1; transform: translateX(2200px) skewX(-18deg); } }
+
 /* ===== Partner logos ===== */
 .logos-row {
   display: flex;
@@ -697,6 +970,40 @@ a.agenda-item:hover {
   font-size: 24px;
   font-weight: 800;
   color: #0B1A3A;
+}
+
+.logos-row.compact {
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+.logos-row.compact .logo-chip {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 92px;
+  padding: 10px 12px;
+  gap: 4px;
+}
+
+.logos-row.compact .logo-chip .logo-img {
+  max-height: 44px;
+}
+
+.logos-row.compact .logo-chip span {
+  font-size: 13px;
+}
+
+.logos-row.compact .logo-chip .logo-inline {
+  gap: 8px;
+}
+
+.logos-row.compact .logo-chip .logo-inline .logo-img {
+  max-height: 34px;
+}
+
+.logos-row.compact .logo-chip .logo-name {
+  font-size: 18px;
 }
 
 .logo-chip.placeholder {
