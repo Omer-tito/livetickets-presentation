@@ -12,6 +12,41 @@
 
   totalLabel.textContent = total;
 
+  // Fixed 1920x1080 canvas, scaled to fit any screen
+  function fitCanvas() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty('--s', s);
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  // AI clip panels: fade the clip in once it has a frame; keep the placeholder if it is missing
+  document.querySelectorAll('video.slide-clip').forEach((v) => {
+    v.addEventListener('loadeddata', () => v.classList.add('ready'));
+    v.addEventListener('error', () => v.classList.remove('ready'));
+  });
+
+  // Videos load and play only on the active slide (and start loading one slide ahead)
+  function syncMedia() {
+    slides.forEach((slide, i) => {
+      slide.querySelectorAll('video').forEach((v) => {
+        const near = i === current || i === current + 1;
+        if (near) {
+          if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src;
+          if (v.preload !== 'auto') v.preload = 'auto';
+        }
+        if (i === current) {
+          if (v.classList.contains('slide-clip') || v.hasAttribute('data-autoplay')) {
+            const p = v.play();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    });
+  }
+
   function render() {
     slides.forEach((slide, i) => {
       slide.classList.remove('active', 'prev-slide');
@@ -32,6 +67,7 @@
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
     history.replaceState(null, '', '#' + (current + 1));
+    syncMedia();
   }
 
   // Deep-link support: open with #3 to start on slide 3
@@ -57,11 +93,11 @@
   nextBtn.addEventListener('click', goNext);
   prevBtn.addEventListener('click', goPrev);
 
-  // Lightbox for images
+  // Lightbox for screenshots and photos
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
 
-  document.querySelectorAll('.slide-content img').forEach((img) => {
+  document.querySelectorAll('.media-frame img, .review-img').forEach((img) => {
     img.addEventListener('click', () => {
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
