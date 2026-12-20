@@ -891,12 +891,97 @@ body::before {
   height: 118px;
 }
 
-/* ===== Slide 3: draft note ===== */
-.draft-note {
-  margin-top: 28px;
+/* ===== Slides 3-6: personal background ===== */
+.cards-grid.two {
+  grid-template-columns: repeat(2, 1fr);
 }
 
-/* ===== Slide 8 (technology): extra partner chips ===== */
+.story-cards {
+  margin-top: 22px;
+}
+
+.story-cards .card-icon {
+  color: var(--primary);
+}
+
+.story-cards.centered .info-card {
+  align-items: center;
+  text-align: center;
+}
+
+.story-split {
+  margin-bottom: 26px;
+}
+
+.search-mock {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px 38px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  direction: ltr;
+  text-align: center;
+}
+
+.g-word {
+  font-family: Arial, 'Heebo', sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+
+.g-word span:nth-child(1) { color: #4285F4; }
+.g-word span:nth-child(2) { color: #EA4335; }
+.g-word span:nth-child(3) { color: #FBBC05; }
+.g-word span:nth-child(4) { color: #4285F4; }
+.g-word span:nth-child(5) { color: #34A853; }
+.g-word span:nth-child(6) { color: #EA4335; }
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #DFE1E5;
+  border-radius: 999px;
+  padding: 14px 22px;
+  box-shadow: 0 1px 6px rgba(32,33,36,0.18);
+  font-size: 20px;
+  color: #202124;
+  text-align: left;
+}
+
+.search-box i {
+  color: #9AA0A6;
+}
+
+.tag.accent {
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  background: var(--primary-light);
+}
+
+.header-with-logo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header-logo {
+  height: 72px;
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.story-closer {
+  margin-top: 22px;
+}
+
+/* ===== Slide 11 (technology): extra partner chips ===== */
 .logo-chip .logo-inline {
   display: flex;
   align-items: center;
@@ -945,6 +1030,8 @@ body::before {
 
 @media (max-width: 900px) {
   .wts-header { height: 110px; }
+  .cards-grid.two { grid-template-columns: 1fr; }
+  .header-logo { height: 44px; }
   .brand-logos { gap: 24px; }
   .brand-logo { height: 42px; }
   .brand-logo-live { height: 80px; }
