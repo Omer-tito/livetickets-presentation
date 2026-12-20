@@ -93,6 +93,18 @@
   nextBtn.addEventListener('click', goNext);
   prevBtn.addEventListener('click', goPrev);
 
+  // Agenda items jump to the slide where their topic starts
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const n = parseInt(el.dataset.goto, 10);
+      if (n >= 1 && n <= total) {
+        current = n - 1;
+        render();
+      }
+    });
+  });
+
   // Lightbox for screenshots and photos
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');

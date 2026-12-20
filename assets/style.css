@@ -164,18 +164,23 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 64px;
 }
 
 .brand-logo {
-  height: 72px;
+  box-sizing: content-box;
+  height: 68px;
   width: auto;
-  max-width: 340px;
+  padding: 0 52px;
   object-fit: contain;
 }
 
+/* thin divider between the logos (on the start side of each later logo) */
+.brand-logo + .brand-logo {
+  border-right: 2px solid #D9DCE3;
+}
+
 .brand-logo-live {
-  height: 130px;
+  height: 88px;
 }
 
 .title-main {
@@ -354,6 +359,33 @@ body::before {
   border-radius: 14px;
   padding: 13px 20px;
   box-shadow: var(--shadow-sm);
+}
+
+a.agenda-item {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.agenda-item:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.agenda-page {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.agenda-page i {
+  font-size: 13px;
+  color: var(--primary);
 }
 
 .agenda-num {
