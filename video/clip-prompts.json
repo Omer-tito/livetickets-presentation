@@ -1,0 +1,21 @@
+{
+  "model": "gemini-omni-1.2-flash",
+  "duration": "8s",
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "usd_per_second": 0.07,
+  "style": "Cinematic documentary b-roll, warm natural light, shallow depth of field, soft film grain, muted palette with deep pink accents, slow push-in, realistic, calm and seamless so it can loop. No text, no captions, no letters, no numbers, no logos, no brand names, no dialogue, no speech, no recognizable faces.",
+  "clips": {
+    "03": "Close-up, hands only: a man's hand picks up a small plain cardboard box of matches from a cafe table at golden hour, an espresso cup beside it, blurred street lights of a Mediterranean city behind.",
+    "05": "Night drive point of view along a desert city boulevard lined with glowing casino-style hotels and neon light, reflections on the windshield, no readable signs.",
+    "06": "A brand-new empty office in the morning: moving boxes on the floor, a set of keys dropped onto a clean desk, city view through tall windows.",
+    "07": "Stadium floodlights switching on one by one over a packed football stadium at dusk, the crowd seen from far away as a sea of small lights.",
+    "08": "View from an airplane window over a European city at sunrise, the wing in frame, soft clouds drifting below.",
+    "09": "Slow tracking shot along a crowd of fans walking toward a stadium entrance at dusk, seen from behind, scarves and raised phones, warm street light.",
+    "10": "A small office at night, a man seen from behind working at a laptop by the window; through the glass the city lights turn on as the sky moves from dusk to night.",
+    "15": "Hands only: neat rows of plain paper envelopes and printed event tickets being sorted into a wooden filing box on a desk, warm lamp light.",
+    "19": "A concert hall filling up: rows of seats seen from the balcony as people take their places, stage lights warming up in pink and amber.",
+    "20": "A passenger plane taking off into a sunset sky, low angle from the end of the runway, heat haze over the tarmac.",
+    "21": "A single desk lamp switches on in a dark startup office, then morning light slowly fills the room through the window."
+  }
+}
