@@ -860,3 +860,82 @@ body::before {
   .conference-img { max-height: 240px; }
   .conference-row .conference-video { max-height: 240px; }
 }
+
+/* ===== Title slide: three brand logos ===== */
+.brand-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  height: 60px;
+  width: auto;
+  max-width: 280px;
+  object-fit: contain;
+}
+
+.brand-logo-live {
+  height: 118px;
+}
+
+/* ===== Slide 3: draft note ===== */
+.draft-note {
+  margin-top: 28px;
+}
+
+/* ===== Slide 8 (technology): extra partner chips ===== */
+.logo-chip .logo-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-chip .logo-inline .logo-img {
+  max-height: 40px;
+  border-radius: 50%;
+}
+
+.logo-chip .logo-name {
+  display: inline;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0B1A3A;
+}
+
+.logo-chip.placeholder {
+  border: 2px dashed #C9CED8;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.logo-chip.placeholder .logo-q {
+  font-size: 34px;
+  color: var(--gray);
+  line-height: 1;
+}
+
+/* ===== Slide 9 (dynamic packages): tall screenshot beside the bullets ===== */
+.package-split .split-text {
+  flex: 1;
+}
+
+.package-split .split-media {
+  flex: 1.5;
+}
+
+.package-split .split-media .media-image {
+  max-height: 600px;
+}
+
+.split-text .media-caption {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .brand-logos { gap: 24px; }
+  .brand-logo { height: 42px; }
+  .brand-logo-live { height: 80px; }
+  .package-split .split-media .media-image { max-height: 300px; }
+}
