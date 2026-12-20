@@ -781,6 +781,7 @@ body::before {
   justify-content: center;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
   z-index: 10;
+  direction: ltr; /* keep the chevron glyphs from being bidi-mirrored under RTL */
 }
 
 .nav-arrow:hover {
@@ -861,6 +862,15 @@ body::before {
   .conference-row .conference-video { max-height: 240px; }
 }
 
+/* ===== Title slide: WTS group logo ===== */
+.wts-header {
+  height: 180px;
+  width: auto;
+  max-width: 440px;
+  object-fit: contain;
+  margin-bottom: -6px;
+}
+
 /* ===== Title slide: three brand logos ===== */
 .brand-logos {
   display: flex;
@@ -934,6 +944,7 @@ body::before {
 }
 
 @media (max-width: 900px) {
+  .wts-header { height: 110px; }
   .brand-logos { gap: 24px; }
   .brand-logo { height: 42px; }
   .brand-logo-live { height: 80px; }
