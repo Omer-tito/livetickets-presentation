@@ -647,6 +647,14 @@ a.agenda-item:hover {
   color: var(--primary-dark);
 }
 
+.tag.tag-yellow {
+  background: #FFD60A;
+  border-color: #EBC400;
+  color: var(--dark);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(255, 214, 10, .45);
+}
+
 /* ===== Company logos inside a timeline item ===== */
 .tl-logos {
   display: flex;
