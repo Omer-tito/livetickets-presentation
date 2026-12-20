@@ -291,9 +291,22 @@ body::before {
   gap: 10px;
 }
 
-.info-card.highlight {
-  border: 2px solid var(--primary);
-  background: var(--primary-light);
+.info-card.us {
+  position: relative;
+}
+
+.card-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  line-height: 1.4;
 }
 
 .info-card h3 {
