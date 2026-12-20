@@ -27,7 +27,12 @@
   });
 
   // Videos load and play only on the active slide (and start loading one slide ahead)
+  // AI clips play once each time their slide is entered, then hold the last frame.
+  let shownSlide = -1;
+
   function syncMedia() {
+    const entering = current !== shownSlide;
+    shownSlide = current;
     slides.forEach((slide, i) => {
       slide.querySelectorAll('video').forEach((v) => {
         const near = i === current || i === current + 1;
@@ -36,7 +41,13 @@
           if (v.preload !== 'auto') v.preload = 'auto';
         }
         if (i === current) {
-          if (v.classList.contains('slide-clip') || v.hasAttribute('data-autoplay')) {
+          if (v.classList.contains('slide-clip')) {
+            if (entering) {
+              if (v.currentTime > 0) v.currentTime = 0;
+              const p = v.play();
+              if (p && p.catch) p.catch(() => {});
+            }
+          } else if (v.hasAttribute('data-autoplay')) {
             const p = v.play();
             if (p && p.catch) p.catch(() => {});
           }
