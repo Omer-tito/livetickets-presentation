@@ -30,6 +30,7 @@ OUT_DIR = ROOT / "assets" / "clips"
 KEY_FILE = pathlib.Path.home() / ".secrets" / "gemini_api_key"
 
 RUNNING = {"in_progress", "queued", "idle", "requires_continuation"}
+MAX_WAIT = 15 * 60  # seconds to wait for one clip before giving up (resumable)
 
 
 def load_key():
@@ -70,30 +71,47 @@ def save_video(client, video, raw_path):
 
 
 def generate(client, cfg, slide, prompt, raw_path):
-    interaction = client.interactions.create(
-        model=cfg["model"],
-        input=cfg["style"] + " Scene: " + prompt,
-        background=True,
-        response_format={
-            "type": "video",
-            "duration": cfg["duration"],
-            "resolution": cfg["resolution"],
-            "aspect_ratio": cfg["aspect_ratio"],
-            "delivery": "uri",
-        },
-    )
+    """Start (or resume) one clip and wait for it. The interaction id is kept in
+    video/raw/slide-NN.id until the clip is saved, so a rerun after a crash or a
+    timeout picks up the same paid request instead of starting a new one."""
+    id_file = raw_path.with_suffix(".id")
+    if id_file.exists():
+        interaction_id = id_file.read_text(encoding="utf-8").strip()
+        print(f"  slide {slide}: resuming interaction {interaction_id}", flush=True)
+        interaction = client.interactions.get(interaction_id, timeout=60)
+    else:
+        print(f"  slide {slide}: sending the request", flush=True)
+        interaction = client.interactions.create(
+            model=cfg["model"],
+            input=cfg["style"] + " Scene: " + prompt,
+            response_format={
+                "type": "video",
+                "duration": cfg["duration"],
+                "resolution": cfg["resolution"],
+                "aspect_ratio": cfg["aspect_ratio"],
+                "delivery": "uri",
+            },
+            timeout=900,  # the documented call returns once the clip is ready
+        )
+        id_file.write_text(interaction.id, encoding="utf-8")
+    print(f"  slide {slide}: interaction {interaction.id}, status {interaction.status}", flush=True)
     started = time.time()
     while interaction.status in RUNNING:
+        if time.time() - started > MAX_WAIT:
+            raise RuntimeError(f"still '{interaction.status}' after {MAX_WAIT // 60} min; "
+                               f"run the same command again to keep waiting for it")
         time.sleep(10)
-        interaction = client.interactions.get(interaction.id)
+        interaction = client.interactions.get(interaction.id, timeout=60)
         print(f"  slide {slide}: {interaction.status} ({time.time() - started:.0f}s)", flush=True)
     if interaction.status != "completed":
+        id_file.unlink(missing_ok=True)
         raise RuntimeError(f"generation ended with status '{interaction.status}' "
-                           f"(interaction {interaction.id})")
+                           f"(interaction {interaction.id}): {getattr(interaction, 'errors', None)}")
     video = getattr(interaction, "output_video", None)
     if video is None:
         raise RuntimeError(f"no video in the response (interaction {interaction.id})")
     save_video(client, video, raw_path)
+    id_file.unlink(missing_ok=True)
 
 
 def compress(raw_path, out_path):
@@ -130,6 +148,13 @@ def main():
 
     from google import genai
     client = genai.Client(api_key=load_key())
+    # Fail fast: by default the SDK silently retries 429s and honours Retry-After,
+    # which on a quota error looks like a hang with no output.
+    try:
+        from google.genai._gaos.utils.retries import RetryConfig
+        client.interactions.sdk_configuration.retry_config = RetryConfig("none", None, False)
+    except Exception:
+        pass
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -146,6 +171,11 @@ def main():
         except Exception as exc:  # keep going with the other slides
             failed.append(slide)
             print(f"slide {slide}: FAILED: {exc}", flush=True)
+            if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                print("Google refused the request (429: no quota). Video generation has no free "
+                      "tier: enable billing for this key's project in Google AI Studio, then run "
+                      "again. Stopping here.", flush=True)
+                break
     if failed:
         sys.exit(f"Failed: {', '.join(failed)}")
 
