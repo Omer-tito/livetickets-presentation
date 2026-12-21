@@ -1053,6 +1053,192 @@ a.agenda-item:hover {
   color: var(--gray);
 }
 
+/* ===== Org chart (team slide) ===== */
+.org {
+  --org-gap: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.org-avatar {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.org-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.org-person-text strong {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.org-person-text span {
+  font-size: 18px;
+  color: var(--gray);
+  line-height: 1.35;
+}
+
+/* the CEO: top node */
+.org-ceo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 34px 16px 40px;
+  box-shadow: 0 12px 28px rgba(237, 14, 92, 0.25);
+}
+
+.org-ceo .org-avatar {
+  width: 60px;
+  height: 60px;
+  background: var(--white);
+  font-size: 26px;
+}
+
+.org-ceo .org-person-text strong {
+  font-size: 28px;
+}
+
+.org-ceo .org-person-text span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 19px;
+}
+
+/* departments, hung from the CEO on a rail */
+.org-depts {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--org-gap);
+  padding-top: 52px;
+}
+
+.org-depts::before,
+.org-depts::after,
+.org-dept::before {
+  content: "";
+  position: absolute;
+  background: #D9DCE3;
+}
+
+/* stem down from the CEO */
+.org-depts::after {
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 26px;
+}
+
+/* rail across the department centres */
+.org-depts::before {
+  top: 26px;
+  height: 3px;
+  left: calc((100% - 2 * var(--org-gap)) / 6);
+  right: calc((100% - 2 * var(--org-gap)) / 6);
+  border-radius: 2px;
+}
+
+.org-dept {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* drop from the rail into each department */
+.org-dept::before {
+  top: -27px;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 26px;
+}
+
+.org-dept-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.org-dept-title i {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.org-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* segment managers: full-width band under the departments */
+.org-segments {
+  align-self: stretch;
+  margin-top: var(--org-gap);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.org-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px var(--org-gap);
+}
+
+.org-seg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--light-bg);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.org-seg-icon {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ===== Primary vs secondary ===== */
 .symbiosis {
   display: flex;
